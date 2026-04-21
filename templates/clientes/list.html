@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <div class="flex justify-between mb-4">
+        <h2 class="text-xl font-bold">Clientes</h2>
+
+        <a href="{% url 'cliente_create' %}" class="btn btn-primary">
+            + Nuevo Cliente
+        </a>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow overflow-hidden">
+        <table class="w-full text-sm">
+            <thead class="bg-gray-100 dark:bg-gray-700">
+            <tr>
+                <th class="p-3 text-left">Nombre</th>
+                <th>RUC</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th></th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for c in clientes %}
+                <tr class="border-t hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <td class="p-3">{{ c.nombre }}</td>
+                    <td>{{ c.cedula_ruc }}</td>
+                    <td>{{ c.email }}</td>
+                    <td>{{ c.telefono }}</td>
+
+                    <td class="space-x-2">
+                        <a href="{% url 'cliente_update' c.id %}" class="text-blue-500">Editar</a>
+                        <a href="{% url 'cliente_delete' c.id %}" class="text-red-500">Eliminar</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        gsap.from("table tr", {
+            opacity: 0,
+            y: 20,
+            stagger: 0.05,
+            duration: 0.4
+        })
+    </script>
+
+{% endblock %}

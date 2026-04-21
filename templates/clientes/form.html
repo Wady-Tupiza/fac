@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="max-w-lg mx-auto bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+
+    <h2 class="text-xl font-bold mb-4">Cliente</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="space-y-3">
+            {{ form.as_p }}
+        </div>
+
+        <div class="mt-4 flex justify-end gap-2">
+            <a href="{% url 'clientes_list' %}" class="btn">Cancelar</a>
+            <button class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}
